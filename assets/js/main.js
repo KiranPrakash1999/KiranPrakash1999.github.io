@@ -1,9 +1,3 @@
-/**
-* Template Name: Kelly - v4.8.1
-* Template URL: https://bootstrapmade.com/kelly-free-bootstrap-cv-resume-html-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
 (function() {
   "use strict";
 
@@ -52,6 +46,29 @@
       top: elementPos - offset,
       behavior: 'smooth'
     })
+  }
+
+   /**
+   * Calculate age automatically
+   */
+  const ageElement = select('#age')
+  if (ageElement) {
+    // Your birthday: year, month (0 = January, so 7 = August), day
+    const birthday = new Date(1999, 7, 12)
+    const today = new Date()
+
+    // Difference in years
+    let age = today.getFullYear() - birthday.getFullYear()
+
+    // If this year's birthday hasn't happened yet, subtract one
+    const hadBirthday =
+      today.getMonth() > birthday.getMonth() ||
+      (today.getMonth() === birthday.getMonth() && today.getDate() >= birthday.getDate())
+    if (!hadBirthday) {
+      age--
+    }
+
+    ageElement.textContent = age
   }
 
   /**
