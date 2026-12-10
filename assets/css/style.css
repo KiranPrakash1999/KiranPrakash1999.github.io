@@ -525,7 +525,7 @@ section {
   font-size: 32px;
   font-weight: bold;
   text-transform: uppercase;
-  margin-top: 50px;
+  margin-top: 0px;
   margin-bottom: 20px;
   padding-bottom: 20px;
   position: relative;
@@ -641,16 +641,21 @@ section {
 /*--------------------------------------------------------------
 # Skills
 --------------------------------------------------------------*/
+.skills-content {
+  padding-top: 30px;
+}
+
 .skills .progress {
-    height: 60px;
+    height: auto;
+    margin-bottom: 8px;
     display: block;
     background: none;
     border-radius: 0;
 }
 
 .skills .progress .skill {
-  padding: 10px 0;
-  margin: 0 0 6px 0;
+  padding: 4px 0;
+  margin: 0;
   text-transform: uppercase;
   display: block;
   font-weight: 600;
@@ -670,7 +675,7 @@ section {
 .skills .progress-bar {
   width: 1px;
   height: 10px;
-  transition: 0.9s;
+  transition: 2.0s;
   background-color: #34b7a7;
 }
 
@@ -832,6 +837,10 @@ section {
   top: 0;
   background: #fff;
   border: 2px solid #34b7a7;
+}
+
+.resume .section-title p {
+  margin-bottom: 50px;
 }
 
 /*--------------------------------------------------------------
@@ -1085,6 +1094,10 @@ section {
         opacity: 1;
     }
 
+.portfolio .section-title p {
+  margin-bottom: 20px;
+}
+
 /*--------------------------------------------------------------
 # Portfolio Details
 --------------------------------------------------------------*/
@@ -1317,4 +1330,22 @@ section {
 
 #footer .credits a {
   color: #34b7a7;
+}
+
+
+/*--------------------------------------------------------------
+# Overrides
+--------------------------------------------------------------*/
+
+/* Only the gap between the intro section and the Skills section */
+.resume:has(+ .skills) {
+  padding-bottom: 50px;
+}
+
+.resume:has(+ .skills) .section-title p {
+  margin-bottom: 0;
+}
+
+.resume + .skills {
+  padding-top: 30px;
 }
